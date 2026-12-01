@@ -66,6 +66,11 @@ def load_shot_data_from_db(
         seasons = [seasons]
 
     # Read from gzipped CSV
+    if not TRAINING_DATA_PATH.exists():
+        raise SystemExit(
+            f"Training data not found at {TRAINING_DATA_PATH}. "
+            "Run `python scripts/fetch_data.py` from the repository root to download it."
+        )
     df = pd.read_csv(TRAINING_DATA_PATH)
 
     # Filter by season (season_type already filtered in export)
@@ -87,7 +92,11 @@ def load_data(cap_distance=True, exclude_backcourt=True):
     """Load latest shot data (target season with enriched xP)."""
     files = list(DATA_DIR.glob("shots_with_xp_*.parquet"))
     if not files:
-        raise FileNotFoundError("No shot data found in analysis/data/")
+        raise SystemExit(
+            f"No shots_with_xp_*.parquet found in {DATA_DIR}. Run "
+            "`python scripts/fetch_data.py` from the repository root, or "
+            "expected_points_analysis.py, to create it."
+        )
     latest_file = max(files, key=lambda f: f.stat().st_mtime)
     print(f"Loading {latest_file.name}...")
     season = latest_file.stem.replace("shots_with_xp_", "")

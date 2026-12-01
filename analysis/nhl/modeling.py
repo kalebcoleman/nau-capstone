@@ -231,6 +231,15 @@ def export_nhl_historical() -> None:
     if export_is_current():
         print(f"Using existing NHL export: {NHL_EXPORT_PATH}")
         return
+    if not NHL_RAW_PATH.exists():
+        if NHL_EXPORT_PATH.exists():
+            print(f"Using existing NHL export (raw file not available): {NHL_EXPORT_PATH}")
+            return
+        raise SystemExit(
+            f"Missing NHL export {NHL_EXPORT_PATH} (and no raw file at {NHL_RAW_PATH} "
+            "to rebuild it). "
+            "Run `python scripts/fetch_data.py` from the repository root to download it."
+        )
     if NHL_EXPORT_PATH.exists():
         print(f"Refreshing NHL export with updated schema: {NHL_EXPORT_PATH}")
         NHL_EXPORT_PATH.unlink()

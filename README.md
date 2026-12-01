@@ -61,12 +61,12 @@ nau-capstone/
 
 ## Key Data Files
 
-Shot archives:
+Shot archives (not tracked in git; download them with `python scripts/fetch_data.py`):
 
 | Dataset | File | Notes |
 | --- | --- | --- |
-| NBA shot archive | [`analysis/nba/data/nba_shots_2014_2024.csv.gz`](analysis/nba/data/nba_shots_2014_2024.csv.gz) | Historical archive used for the matched cross-sport comparison |
-| NHL shot archive | [`analysis/nhl/data/app_data/nhl_shots_2014_2024.csv.gz`](analysis/nhl/data/app_data/nhl_shots_2014_2024.csv.gz) | Historical NHL archive used by the NHL models and the Streamlit pages |
+| NBA shot archive | [`analysis/nba/data/nba_shots_2014_2024.csv.gz`](https://github.com/kalebcoleman/nau-capstone/releases/download/data-2026-11/nba_shots_2014_2024.csv.gz) | Historical archive used for the matched cross-sport comparison |
+| NHL shot archive | [`analysis/nhl/data/app_data/nhl_shots_2014_2024.csv.gz`](https://github.com/kalebcoleman/nau-capstone/releases/download/data-2026-11/nhl_shots_2014_2024.csv.gz) | Historical NHL archive used by the NHL models and the Streamlit pages |
 
 Primary poster/demo outputs:
 
@@ -84,6 +84,15 @@ Install the Python dependencies:
 
 ```bash
 pip install -r requirements.txt
+```
+
+Download the large data and model files, which are not tracked in git. They
+come from the
+[`data-2026-11` release](https://github.com/kalebcoleman/nau-capstone/releases/tag/data-2026-11)
+and are saved to their original paths. Files already present are skipped.
+
+```bash
+python scripts/fetch_data.py
 ```
 
 Run the cross-sport dashboard:

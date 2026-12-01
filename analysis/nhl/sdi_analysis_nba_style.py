@@ -42,8 +42,9 @@ def ensure_dirs() -> None:
 def build_export_from_raw() -> Path:
     """Create the historical NHL export if only the raw MoneyPuck file exists."""
     if not RAW_DATA_PATH.exists():
-        raise FileNotFoundError(
-            f"Missing NHL export at {EXPORT_DATA_PATH} and raw file at {RAW_DATA_PATH}."
+        raise SystemExit(
+            f"Missing NHL export at {EXPORT_DATA_PATH} and raw file at {RAW_DATA_PATH}. "
+            "Run `python scripts/fetch_data.py` from the repository root to download it."
         )
 
     cols_to_keep = [

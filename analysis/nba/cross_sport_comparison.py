@@ -440,7 +440,11 @@ def export_nba_historical() -> None:
         print(f"Using existing NBA export: {NBA_EXPORT_PATH}")
         return
     if not SPATIAL_SPORTS_DB.exists():
-        raise FileNotFoundError(f"Missing spatialSportsR SQLite database: {SPATIAL_SPORTS_DB}")
+        raise SystemExit(
+            f"Missing NBA export {NBA_EXPORT_PATH} (and no spatialSportsR database at "
+            f"{SPATIAL_SPORTS_DB} to rebuild it). "
+            "Run `python scripts/fetch_data.py` from the repository root to download it."
+        )
 
     print(f"Exporting historical NBA shots to {NBA_EXPORT_PATH} ...")
     query = """

@@ -17,3 +17,12 @@ analysis/nhl/capstonemodels_files/
 analysis/nhl/drianna_walker_capstonemodels_files/
 docs/proposal/capstoneNHLProposalModels.html
 analysis/nhl/data/shots_2007-2024.csv
+
+# Large data and model artifacts (publish via Releases or LFS)
+analysis/nhl/data/app_data/*.csv.gz
+analysis/nba/data/nba_shots_2014_2024.csv.gz
+analysis/nba/data/nba_shots_training.csv.gz
+analysis/nba/data/*.parquet
+analysis/nba/data/player_box_advanced_2025-26.csv
+analysis/nba/data/player_box_usage_2025-26.csv
+**/models/*.pkl

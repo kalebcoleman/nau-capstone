@@ -98,7 +98,7 @@ def load_usage_from_csv(season, season_type):
     del season, season_type
     csv_path = DATA_DIR / "player_box_usage_2025-26.csv"
     if not csv_path.exists():
-        print(f"Warning: Usage CSV not found at {csv_path}; usage% will be missing.")
+        print(f"Warning: Usage CSV not found at {csv_path}; usage% will be missing. Run `python scripts/fetch_data.py` from the repo root to download it.")
         return pd.DataFrame(columns=["player_id", "usage_pct"])
 
     df = pd.read_csv(csv_path)
@@ -169,7 +169,7 @@ def load_assist_pct_from_csv(season, season_type):
     del season, season_type
     csv_path = DATA_DIR / "player_box_advanced_2025-26.csv"
     if not csv_path.exists():
-        print(f"Warning: Assist CSV not found at {csv_path}; assist% will be missing.")
+        print(f"Warning: Assist CSV not found at {csv_path}; assist% will be missing. Run `python scripts/fetch_data.py` from the repo root to download it.")
         return pd.DataFrame(columns=["player_id", "assist_pct"])
 
     df = pd.read_csv(csv_path)

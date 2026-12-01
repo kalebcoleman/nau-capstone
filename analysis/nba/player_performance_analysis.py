@@ -44,9 +44,10 @@ def load_enriched_shots(season=DEFAULT_SEASON):
     data_path = DATA_DIR / f'shots_with_xp_{season}.parquet'
     
     if not data_path.exists():
-        raise FileNotFoundError(
+        raise SystemExit(
             f"Enriched data not found at {data_path}. "
-            f"Run expected_points_analysis.py first."
+            "Run `python scripts/fetch_data.py` from the repository root, "
+            "or expected_points_analysis.py, to create it."
         )
     
     return pd.read_parquet(data_path)
