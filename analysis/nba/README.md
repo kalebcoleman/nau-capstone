@@ -29,9 +29,12 @@ The shared dashboard now lives at the repo front under `app/` because it present
 
 ## Main Data And Figure Outputs
 
+Files marked *(release)* are not tracked in git. Run `python scripts/fetch_data.py`
+from the repository root to download them.
+
 ### Poster / Final Comparison Outputs
 
-- `data/nba_shots_2014_2024.csv.gz`
+- `data/nba_shots_2014_2024.csv.gz` *(release)*
 - `data/nba_player_summary_2014_2024.csv`
 - `data/nba_position_summary_2014_2024.csv`
 - `data/nba_gam_distance_2014_2024.csv`
@@ -44,12 +47,12 @@ The shared dashboard now lives at the repo front under `app/` because it present
 ### Dashboard / NBA Demo Outputs
 
 - `data/nba_shots_2025-26.csv.gz`
-- `data/shots_with_xp_2025-26.parquet`
-- `data/player_box_usage_2025-26.csv`
+- `data/shots_with_xp_2025-26.parquet` *(release)*
+- `data/player_box_usage_2025-26.csv` *(release)*
 - `data/player_box_traditional_2025-26.csv`
-- `data/player_box_advanced_2025-26.csv`
+- `data/player_box_advanced_2025-26.csv` *(release)*
 - `models/xp_model_2025-26.joblib`
-- `models/gam_model_2025-26.pkl`
+- `models/gam_model_2025-26.pkl` *(release)*
 
 ## Typical Commands
 

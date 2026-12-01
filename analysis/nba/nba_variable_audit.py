@@ -82,7 +82,10 @@ def load_full_archive() -> tuple[pd.DataFrame, Path]:
             ]
             df = pd.read_csv(path, usecols=usecols)
             return df, path
-    raise FileNotFoundError("NBA full archive not found in top-level data/ or analysis/nba/data/.")
+    raise SystemExit(
+        f"NBA full archive not found at {ANALYSIS_ARCHIVE_PATH}. "
+        "Run `python scripts/fetch_data.py` from the repository root to download it."
+    )
 
 
 def archive_schema(path: Path) -> list[str]:

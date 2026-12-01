@@ -227,8 +227,9 @@ if __name__ == "__main__":
     ROLLING_WINDOW = 5  # Number of prior seasons for training
 
     if not TRAINING_DATA_PATH.exists():
-        raise FileNotFoundError(
-            f"Training data not found at {TRAINING_DATA_PATH}. Please ensure nba_shots_training.csv.gz exists."
+        raise SystemExit(
+            f"Training data not found at {TRAINING_DATA_PATH}. "
+            "Run `python scripts/fetch_data.py` from the repository root to download it."
         )
 
     # Generate rolling window training seasons

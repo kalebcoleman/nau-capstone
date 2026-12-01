@@ -180,8 +180,9 @@ if __name__ == "__main__":
     current_season_type = "regular"
     shots_path = DATA_DIR / f"shots_with_xp_{current_season}.parquet"
     if not shots_path.exists():
-        raise FileNotFoundError(
-            f"Missing {shots_path}. Run expected_points_analysis.py first."
+        raise SystemExit(
+            f"Missing {shots_path}. Run `python scripts/fetch_data.py` from the "
+            "repository root, or expected_points_analysis.py, to create it."
         )
 
     shots_df = pd.read_parquet(shots_path)

@@ -20,16 +20,18 @@ def find_enriched_shots_path(season=None):
     if season:
         path = DATA_DIR / f"shots_with_xp_{season}.parquet"
         if not path.exists():
-            raise FileNotFoundError(
-                f"Missing enriched shots file: {path}. Run expected_points_analysis.py first."
+            raise SystemExit(
+                f"Missing enriched shots file: {path}. Run `python scripts/fetch_data.py` "
+                "from the repository root, or expected_points_analysis.py, to create it."
             )
         return path
 
     files = list(DATA_DIR.glob("shots_with_xp_*.parquet"))
     if not files:
-        raise FileNotFoundError(
-            "No shots_with_xp parquet files found in analysis/data/. "
-            "Run expected_points_analysis.py first."
+        raise SystemExit(
+            f"No shots_with_xp parquet files found in {DATA_DIR}. "
+            "Run `python scripts/fetch_data.py` from the repository root, "
+            "or expected_points_analysis.py, to create them."
         )
     return max(files, key=lambda p: p.stat().st_mtime)
 

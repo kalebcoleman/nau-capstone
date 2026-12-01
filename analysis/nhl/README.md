@@ -31,10 +31,13 @@ The NHL pipeline does three main jobs:
 
 ## Important Data Outputs
 
+Files marked *(release)* are not tracked in git. Run `python scripts/fetch_data.py`
+from the repository root to download them.
+
 ### App Data
 
-- `data/app_data/nhl_shots_2024.csv.gz`
-- `data/app_data/nhl_shots_2014_2024.csv.gz`
+- `data/app_data/nhl_shots_2024.csv.gz` *(release)*
+- `data/app_data/nhl_shots_2014_2024.csv.gz` *(release)*
 
 ### Poster / Comparison Tables
 

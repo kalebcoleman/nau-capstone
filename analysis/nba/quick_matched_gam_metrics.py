@@ -162,6 +162,12 @@ def evaluate_nhl() -> dict[str, float | int | str]:
 
 def main() -> None:
     DATA_DIR.mkdir(exist_ok=True)
+    missing = [str(p) for p in (NBA_EXPORT_PATH, NHL_EXPORT_PATH) if not p.exists()]
+    if missing:
+        raise SystemExit(
+            f"Missing data file(s): {', '.join(missing)}. "
+            "Run `python scripts/fetch_data.py` from the repository root to download them."
+        )
     rows = [evaluate_nba(), evaluate_nhl()]
     metrics_df = pd.DataFrame(rows)
     metrics_df.to_csv(OUTPUT_PATH, index=False)
