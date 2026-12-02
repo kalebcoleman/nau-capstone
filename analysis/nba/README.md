@@ -22,7 +22,8 @@ The shared dashboard now lives at the repo front under `app/` because it present
 
 - `expected_points_analysis.py`: trains the NBA expected-field-goal workflow
 - `gam_analysis.py`: builds the NBA GAM-based difficulty outputs
-- `sdi_analysis.py`: computes NBA shot-difficulty summaries
+- `sdi_analysis.py`: NBA shot-difficulty helpers, run through `advanced_analytics.py`
+- `advanced_analytics.py`: runs the 2025-26 residual, SDI, and player-clustering analysis
 - `cross_sport_comparison.py`: writes the matched NBA/NHL `2014-2024` outputs used by the story and dashboard
 - `export_poster_snapshot.py`: exports the poster-ready variable snapshot table
 - `feature_spec.py`: shared feature definitions used across models, app logic, and poster exports
@@ -68,7 +69,7 @@ Refresh core NBA outputs:
 ```bash
 python expected_points_analysis.py
 python gam_analysis.py
-python sdi_analysis.py
+python advanced_analytics.py
 ```
 
 Refresh poster-specific exports:
