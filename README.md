@@ -51,11 +51,12 @@ nau-capstone/
 │       ├── SDI_METHODS.md               # NHL SDI method notes
 │       └── README.md
 ├── app/                                 # Repo-front Streamlit dashboard
-├── data/                                # Top-level compressed archives for visitors
 ├── docs/
 │   ├── README.md
 │   ├── final-poster-guide.md
 │   └── proposal/
+├── scripts/
+│   └── fetch_data.py                    # Downloads untracked data/models from the release
 └── requirements.txt
 ```
 
@@ -101,7 +102,9 @@ Run the cross-sport dashboard:
 streamlit run app/streamlit_app.py
 ```
 
-Refresh the NHL app data:
+Refresh the NHL app data (needs the raw MoneyPuck export at
+`analysis/nhl/data/shots_2007-2024.csv`, which is not included in the repo or
+the release):
 
 ```bash
 cd analysis/nhl
@@ -136,5 +139,5 @@ python analysis/nba/export_poster_snapshot.py
 
 The code and documentation I wrote are released under the [MIT License](LICENSE). Two things are not covered by it:
 
-- Files contributed by my teammates remain theirs: `analysis/nhl/capstonemodels.Rmd` and `docs/proposal/capstoneNHLProposalModels.Rmd` (Drianna Walker), and the proposal write-up PDF in `docs/proposal/` (Kanaan Law).
+- Files contributed by my teammates remain theirs: `analysis/nhl/capstonemodels.Rmd`, `analysis/nhl/drianna_walker_capstonemodels.Rmd`, `docs/proposal/capstoneNHLProposalModels.Rmd` and the figures named `drianna_walker_*` (Drianna Walker), and the proposal write-up PDF in `docs/proposal/` (Kanaan Law).
 - The shot and salary data come from the NBA Stats API, MoneyPuck, and Basketball Reference, and stay under those sources' terms.
