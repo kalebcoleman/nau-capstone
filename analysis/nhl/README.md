@@ -22,8 +22,8 @@ The NHL pipeline does three main jobs:
 ### Documentation
 
 - `SDI_METHODS.md`: explains the original NHL SDI versus the alternate NBA-style NHL SDI
-- `capstonemodels.Rmd`: earlier NHL-focused write-up
-- `drianna_walker_capstonemodels.Rmd`: alternate draft notebook/write-up
+- `capstonemodels.Rmd`: earlier NHL-focused write-up (Drianna Walker)
+- `drianna_walker_capstonemodels.Rmd`: copy of the same notebook kept under Drianna Walker's name, with its own figure output folder
 
 ### App Helpers
 
